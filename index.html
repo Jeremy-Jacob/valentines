@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Check out this 'EXTENDED PIECE SOFA' on Facebook Marketplace">
+    <meta property="og:description" content="Tap to reveal a surprise!">
+    <meta property="og:image" content="https://jeremy-jacob.github.io/valentines/images/facebook-logo.png">
+    <meta property="og:url" content="https://jeremy-jacob.github.io/valentines/">
+    <meta property="og:type" content="website">
+    <title>For my Bean</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* --- 1. DESIGN & VARIABLES --- */
+        :root {
+            --bg-color: #fff0f3; /* Soft pink background */
+            --card-bg: #ffffff;
+            --text-color: #594a4e;
+            --accent-color: #d46a7e; /* Button/Highlight color */
+            --error-color: #e57373;
+            --success-color: #81c784;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --transition-speed: 0.5s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden; /* Prevents scroll during transitions */
+        }
+
+        /* Container for all screens */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* --- 2. TYPOGRAPHY & BUTTONS --- */
+        h1 { font-size: 1.8rem; margin-bottom: 1rem; font-weight: 300; }
+        p { font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.5; color: #776569; }
+        
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            width: 100%;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn:hover { opacity: 0.9; }
+
+        /* Option buttons specifically */
+        .option-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid #eee;
+        }
+
+        /* Feedback states */
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; background-color: var(--error-color) !important; color: white; }
+        .correct { background-color: var(--success-color) !important; color: white; transform: scale(1.05); }
+
+        /* --- 3. SECTIONS & TRANSITIONS --- */
+        section {
+            display: none; /* Hidden by default */
+            animation: fadeIn var(--transition-speed) ease-in-out;
+        }
+
+        section.active { display: block; }
+
+        /* Unlock Screen specific */
+        #unlock-screen svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--accent-color);
+            margin-bottom: 20px;
+            transition: transform 1s ease-in-out;
+        }
+
+        /* Final Screen specific */
+        #final-screen img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* --- 4. ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        @keyframes unlockAnim {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(-10deg); }
+            100% { transform: scale(0) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <section id="landing-screen" class="active">
+            <h1>HIIIII MY LOVE</h1>
+            <p>I have a little surprise for you, but first, let's see how well you remember us.</p>
+            <button class="btn" onclick="startGame()">Are you ready?</button>
+        </section>
+
+        <section id="question-screen">
+            <h1 id="question-text">Question goes here</h1>
+            <div id="options-container">
+                </div>
+            <p id="feedback-text" style="font-size: 0.9rem; margin-top: 10px; height: 20px;"></p>
+        </section>
+
+        <section id="unlock-screen">
+            <svg id="lock-icon" viewBox="0 0 24 24">
+                <path d="M12 2C9.243 2 7 4.243 7 7v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7c0-2.757-2.243-5-5-5zm0 2c1.654 0 3 1.346 3 3v3H9V7c0-1.654 1.346-3 3-3zm0 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+            </svg>
+            <p>Unlocking your surprise...</p>
+        </section>
+
+        <section id="final-screen">
+            <h1>HAPPY VALENTINES DAY MY SWEEEEEET PUMPKIN PIE</h1>
+            
+            <p>I am so incredibly lucky to have you in my life. You are my best friend and the love of my life.</p>
+            <p><strong>Will you be my Valentine?</strong></p>
+            
+            <button class="btn" onclick="showLove()">Yes! ❤️</button>
+            <p id="final-love" style="display:none; margin-top:15px; color: var(--accent-color);">YAYAYAYAYAYAY I LOVE U BABY</p>
+        </section>
+
+    </div>
+
+    <script>
+        // --- CONFIGURATION: EDIT THIS SECTION --- //
+        const questions = [
+            {
+                question: "Where was our first date?",
+                options: ["Lemonleaf", "Montauk Beach", "KRU", "New JOISEY"],
+                correct: 1 // 0 is the first option, 1 is the second, etc.
+            },
+            {
+                question: "Who said 'I love you' first?",
+                options: ["Jeremy did", "Abi did", "We said it together", "Wait, you love me?"],
+                correct: 0
+            },
+            {
+                question: "What is our go-to comfort food?",
+                options: ["Tacos", "Italian food", "Pad See Ew", "Ice Cream"],
+                correct: 2
+            },
+            {
+                question: "If we were a celebrity duo, who would we be?",
+                options: ["Brad Pitt and Angelina Jolie", "Tom Cruise and Katie Holmes", "Tom Holland and Zendaya", "Maya Roudolph and Adam Sandler"],
+                correct: 3
+            }
+        ];
+        // ---------------------------------------- //
+
+        let currentQuestionIndex = 0;
+        
+        // DOM Elements
+        const landingScreen = document.getElementById('landing-screen');
+        const questionScreen = document.getElementById('question-screen');
+        const unlockScreen = document.getElementById('unlock-screen');
+        const finalScreen = document.getElementById('final-screen');
+        
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackText = document.getElementById('feedback-text');
+
+        function startGame() {
+            landingScreen.classList.remove('active');
+            questionScreen.classList.add('active');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQ = questions[currentQuestionIndex];
+            questionText.textContent = currentQ.question;
+            optionsContainer.innerHTML = ''; // Clear previous buttons
+            feedbackText.textContent = ''; // Clear feedback
+
+            currentQ.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.classList.add('btn', 'option-btn');
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            const currentQ = questions[currentQuestionIndex];
+
+            if (selectedIndex === currentQ.correct) {
+                // Correct Answer
+                btnElement.classList.add('correct');
+                feedbackText.textContent = "That's right!";
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < questions.length) {
+                        loadQuestion();
+                    } else {
+                        triggerUnlock();
+                    }
+                }, 1000); // 1 second delay
+            } else {
+                // Incorrect Answer
+                btnElement.classList.add('shake');
+                feedbackText.textContent = "Nuh uh, try again silly billy!";
+                
+                // Remove shake class after animation so it can trigger again
+                setTimeout(() => {
+                    btnElement.classList.remove('shake');
+                }, 500);
+            }
+        }
+
+        function triggerUnlock() {
+            questionScreen.classList.remove('active');
+            unlockScreen.classList.add('active');
+
+            // Play animation
+            const lockIcon = document.getElementById('lock-icon');
+            
+            setTimeout(() => {
+                // Start the opening animation
+                lockIcon.style.animation = "unlockAnim 1.5s forwards";
+            }, 500);
+
+            setTimeout(() => {
+                unlockScreen.classList.remove('active');
+                finalScreen.classList.add('active');
+            }, 2000); // Total time before showing final screen
+        }
+
+        function showLove() {
+            document.getElementById('final-love').style.display = 'block';
+            // Confetti settings
+            const duration = 3000; // 3 seconds
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            // These colors match your CSS variables (Pink, Darker Pink, White)
+            const colors = ['#d46a7e', '#ffb7b2', '#ffffff'];
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Shoot from left edge
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: 0.1, y: 0.6 },
+                    colors: colors
+                }));
+                // Shoot from right edge
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: 0.9, y: 0.6 },
+                    colors: colors
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
